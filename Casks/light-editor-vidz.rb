@@ -1,6 +1,6 @@
 cask "light-editor-vidz" do
-  version "1.6.0"
-  sha256 "4dbba2affa8d4fdb7c8f0e6341ee35fac33aaf406abef32cc3fb533b18c17e51"
+  version "1.7.0"
+  sha256 "e2a22d0f952048de4ff4af6f83247be2727893fc69de9a809c80d3771a91f289"
 
   url "https://github.com/light-editor-vidz/light-editor-vidz/releases/download/v#{version}/LightEditorVidz_aarch64.app.tar.gz"
   name "LightEditorVidz"
