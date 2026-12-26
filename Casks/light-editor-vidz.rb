@@ -19,6 +19,13 @@ cask "light-editor-vidz" do
 
   app "LightEditorVidz.app"
 
+  # The app is not notarized: drop the quarantine flag, or macOS can block it or run
+  # it from a read-only copy that its own updater cannot replace.
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args: ["-dr", "com.apple.quarantine", "{{appdir}}/LightEditorVidz.app"]
+  end
+
   zap trash: [
     "~/Library/Application Support/com.sikander.lighteditorvidz",
     "~/Library/Caches/com.sikander.lighteditorvidz",
@@ -26,11 +33,4 @@ cask "light-editor-vidz" do
     "~/Library/Saved Application State/com.sikander.lighteditorvidz.savedState",
     "~/Library/WebKit/com.sikander.lighteditorvidz",
   ]
-
-  caveats <<~EOS
-    LightEditorVidz is not signed or notarized by Apple. On first launch macOS may
-    refuse to open it. Remove the quarantine attribute once:
-
-      xattr -dr com.apple.quarantine "/Applications/LightEditorVidz.app"
-  EOS
 end
